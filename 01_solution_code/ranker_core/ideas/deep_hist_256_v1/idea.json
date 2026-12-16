@@ -1,0 +1,18 @@
+{
+  "author": "arch-slate",
+  "base_preset": "smoke_synthetic",
+  "created_utc": "2026-12-05T09:56:00+00:00",
+  "hypothesis": "Over 51-65% of high-intent deep history events (et in {2,4,5,6,7,8,9}, 43.5% of history) live at pos 128..255 where BehavioralEncoder exp(-hp/6), exp(-hp/16) and CtxComp H32/H128 zero them out. Adding an event-type-stratified full-256 slow-decay content+behavioral pooling and dedicated non-et1 TargetAttn input module recovers lost deep-intent signal with exact step-0 parity.",
+  "kind": "input_module",
+  "name": "deep_hist_256_v1",
+  "status": "verified",
+  "target_metrics": {
+    "gate_regime": "G",
+    "private_regimes": [
+      "PrealGAP",
+      "PrealOLD",
+      "P"
+    ],
+    "step0_parity_max_abs": 0.0
+  }
+}

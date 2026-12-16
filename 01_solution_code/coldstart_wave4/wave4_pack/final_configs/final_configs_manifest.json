@@ -1,0 +1,50 @@
+[
+  {
+    "tag": "w4_w3_p08_bt3s32_bt6q12_dualhead_s8072",
+    "file": "w4_w3_p08_bt3s32_bt6q12_dualhead_s8072.json",
+    "role": "D16_S3 Wave-4 scoring stream (w=0.05333333 = 0.16/3, eval_best)",
+    "arch": "uf2_pf",
+    "d": 512,
+    "seed": 8072,
+    "launcher": "wave4_pack/launch_w4_avito.py",
+    "config_hash": "80570972dea73318",
+    "verified_against_run_summary": true,
+    "sha16": "ebfbfc5d6fcf4295"
+  },
+  {
+    "tag": "w4_p065_bt3s32_bt6q12_dualhead_s8043",
+    "file": "w4_p065_bt3s32_bt6q12_dualhead_s8043.json",
+    "role": "D16_S3 Wave-4 scoring stream (w=0.05333333 = 0.16/3, eval_best)",
+    "arch": "uf2_pf",
+    "d": 512,
+    "seed": 8043,
+    "launcher": "wave4_pack/launch_w4_avito.py",
+    "config_hash": "891b9c4081f1fe3a",
+    "verified_against_run_summary": true,
+    "sha16": "2ec969e1af485e48"
+  },
+  {
+    "tag": "w4_w3_p08_bt3s32_bt6q12_uf2pf_d512_s8071",
+    "file": "w4_w3_p08_bt3s32_bt6q12_uf2pf_d512_s8071.json",
+    "role": "D16_S3 Wave-4 scoring stream (w=0.05333333 = 0.16/3, eval_last)",
+    "arch": "uf2_pf",
+    "d": 512,
+    "seed": 8071,
+    "launcher": "wave4_pack/launch_w4_avito.py",
+    "config_hash": "eda94908233d01c9",
+    "verified_against_run_summary": true,
+    "sha16": "1500a5a1227a4d40"
+  },
+  {
+    "tag": "w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052",
+    "file": "w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052.json",
+    "role": "D16_S3 H==0 cold-user preserve_first top-1 anchor (eval_best)",
+    "arch": "tabm_plr",
+    "d": 256,
+    "seed": 7052,
+    "launcher": "wave4_pack/launch_w4_tabm.py",
+    "config_hash": "5811c4131efc7327",
+    "verified_against_run_summary": true,
+    "sha16": "a8c6cd4ea0acc53d"
+  }
+]

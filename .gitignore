@@ -1,0 +1,48 @@
+# ==============================================================================
+# Avito ML Cup 2026 — Team Delta (#4 Private LB: 0.4031893604)
+# Public GitHub Repository (.gitignore) — keeps git repo compact (~55 MiB)
+# ==============================================================================
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments & IDE/OS artifacts
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Local generated data, caches, training outputs, and reproduced submissions
+cache/
+cache_causal/
+competition/
+work/
+runs/
+reproduced_submissions/
+.resolved_*.json
+
+# ==============================================================================
+# Two-Part Delivery Separation (Public GitHub ~55 MiB vs Cloud Archive ~726 MiB)
+# ------------------------------------------------------------------------------
+# Heavy OOF/val/test prediction streams (~676 MiB) and final submission Parquets
+# (~50 MiB) are distributed via the companion Yandex Disk / Google Drive archive
+# so the Git repository stays fast, lean (~55 MiB), and strictly under GitHub's
+# 100 MB per-file limit.
+#
+# Tracked in Git:
+#   - 02_predictions_and_manifests/manifests/  (portable JSON manifests, CSV inventory, run summaries)
+#   - 03_final_submissions/SHA256SUMS.txt      (bit-exact SHA-256 verification ledger)
+#   - 01_solution_code/                        (all source code, configs, & 12-19 MiB BT3/BT6 bridges)
+# ==============================================================================
+02_predictions_and_manifests/streams/
+02_predictions_and_manifests/gap14_cold_mask_val_G.npy
+03_final_submissions/*.parquet

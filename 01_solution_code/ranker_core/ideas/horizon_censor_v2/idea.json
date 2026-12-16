@@ -1,0 +1,10 @@
+{
+  "author": "horizon-pbm",
+  "base_preset": "smoke_synthetic",
+  "created_utc": "2026-12-05T14:45:00+00:00",
+  "hypothesis": "I-02v2 Exact Real-Data Horizon-Conditioned Censoring + Survival Residual: fixes 3 verified v1 bugs discovered on real val_G/val_P/test f5r+f5v2 diffs: (1) p_long_keep=0.35 uses exact h_samp=h_true so 35% of train feeds stay 100% uncensored with f5v2_comb_*_nofut intact (eliminates G_short_dom<=24h starvation), (2) Case-1 sets f5_nlater=0.0 (not NaN) and Case-2 sets f5l_dt=f5n_dt & f5_nlater=1.0 (not NaN) matching real cov=1.000 semantics with zero missingness side-channel, (3) piecewise-linearly caps feed-level fa_6h/24h/48h/total on synthetically censored feeds so fa_total never contradicts H_eff; plus adds / survival features silence_frac_H=(H_eff-f5l_dt)/H_eff (+4.98z), lead_frac_H=f5n_dt/H_eff, fut_rate_H=log1p(f5_nlater)/log1p(H_eff) (-4.83z), and silence_x_f5now.",
+  "kind": "input_module",
+  "name": "horizon_censor_v2",
+  "status": "verified",
+  "target_metrics": {}
+}

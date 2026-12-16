@@ -1,0 +1,157 @@
+{
+  "base_preset": "smoke_synthetic",
+  "config_delta": {
+    "causal": {
+      "bd_p": 0.1,
+      "blocks": [
+        "f5r",
+        "f5v2",
+        "symvt",
+        "symcand",
+        "v3kn",
+        "p4live",
+        "p4own",
+        "p5own",
+        "p6zero",
+        "prehist",
+        "seqar"
+      ],
+      "enabled": true,
+      "expected_caus_dim": 236,
+      "prv_drop": 0.0
+    },
+    "model": {
+      "extra_input_kwargs": {
+        "horizon_censor_v2": {
+          "censor_f5l_case2": true,
+          "censor_fa_totals": true,
+          "h_min_h": 0.5,
+          "h_short_max_h": 12.0,
+          "h_test_max_h": 96.0,
+          "hidden": 128,
+          "mask_nofut_on_censored_feed": true,
+          "max_eval_horizon_h": 192.0,
+          "p_long_keep": 0.35,
+          "p_short_tail": 0.15,
+          "p_test_uniform": 0.5,
+          "pool_drop_short_p": 0.0
+        }
+      },
+      "extra_input_modules": [
+        "horizon_censor_v2"
+      ]
+    }
+  },
+  "config_hash_base": "4dc0e7fea7edc627",
+  "config_hash_cand": "001756494be45c7e",
+  "files_sha256": {
+    "config_delta.json": "d8e3300a9fbe3c8768ea19a19de1765d7dfc4431c9723bd0f7d8b818ff173296",
+    "plugin.py": "329d32ff77d0401112f92142a829efe9114fb789dc58b2100120fd892be3de40"
+  },
+  "hypothesis": "I-02v2 Exact Real-Data Horizon-Conditioned Censoring + Survival Residual: fixes 3 verified v1 bugs discovered on real val_G/val_P/test f5r+f5v2 diffs: (1) p_long_keep=0.35 uses exact h_samp=h_true so 35% of train feeds stay 100% uncensored with f5v2_comb_*_nofut intact (eliminates G_short_dom<=24h starvation), (2) Case-1 sets f5_nlater=0.0 (not NaN) and Case-2 sets f5l_dt=f5n_dt & f5_nlater=1.0 (not NaN) matching real cov=1.000 semantics with zero missingness side-channel, (3) piecewise-linearly caps feed-level fa_6h/24h/48h/total on synthetically censored feeds so fa_total never contradicts H_eff; plus adds / survival features silence_frac_H=(H_eff-f5l_dt)/H_eff (+4.98z), lead_frac_H=f5n_dt/H_eff, fut_rate_H=log1p(f5_nlater)/log1p(H_eff) (-4.83z), and silence_x_f5now.",
+  "kind": "input_module",
+  "name": "horizon_censor_v2",
+  "passed": true,
+  "plugin_path": "./01_solution_code/ranker_core/ideas/horizon_censor_v2/plugin.py",
+  "plugin_sha256": "329d32ff77d0401112f92142a829efe9114fb789dc58b2100120fd892be3de40",
+  "preflight": {
+    "checks": [
+      {
+        "detail": "All 7 config contracts passed",
+        "name": "G1.config_validate",
+        "passed": true
+      },
+      {
+        "detail": "No full+export_s1 leak",
+        "name": "G1.full_export_s1_leak",
+        "passed": true
+      },
+      {
+        "detail": "caus_dim=236",
+        "name": "G2.caus_dim",
+        "passed": true
+      },
+      {
+        "detail": "All 17 prv_drop_cols exist in schema",
+        "name": "G2.prv_drop_cols",
+        "passed": true
+      },
+      {
+        "detail": "All 15 bd_always_cols exist in schema",
+        "name": "G2.bd_always_cols",
+        "passed": true
+      },
+      {
+        "detail": "All 14 drop_cols cleanly excluded",
+        "name": "G2.drop_cols",
+        "passed": true
+      },
+      {
+        "detail": "max_diff=1.788e-07 (tol=1e-4)",
+        "name": "G4.1.permutation_equivariance",
+        "passed": true
+      },
+      {
+        "detail": "max_diff=1.416e-07 (tol=1e-4)",
+        "name": "G4.2.batch_size_invariance",
+        "passed": true
+      },
+      {
+        "detail": "det_diff=0.000e+00, pos_diff=0.000e+00, pb_diff=0.000e+00 (tol=1.00e-06)",
+        "name": "G4.3.train_eval_isolation",
+        "passed": true
+      },
+      {
+        "detail": "dtype=torch.float32, finite=True, distinct_ties=0",
+        "name": "G4.4.fp32_and_zero_ties",
+        "passed": true
+      },
+      {
+        "detail": "nonzero_params=149, bad_grads=0, pad_grad_leak=0.000e+00, rf0_ca_leak=0.000e+00",
+        "name": "G4.5.gradient_flow_and_masking",
+        "passed": true
+      },
+      {
+        "detail": "ema_diff=0.000e+00, reload_diff=0.000e+00 (tol=1.00e-06)",
+        "name": "G4.6.ema_deepcopy_and_strict_reload",
+        "passed": true
+      },
+      {
+        "detail": "total_finite=True, bad_grads=0, distill_pb_leak=0.000e+00, rf1_aux=0.000e+00",
+        "name": "G4.7.loss_and_pos_bias",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "summary": "Preflight PASSED (13/13 checks)"
+  },
+  "smoke_ab": {
+    "base": {
+      "finite": true,
+      "loss_end": 6.770748138427734,
+      "loss_start": 5.4508056640625,
+      "losses_finite": true,
+      "steps": 3,
+      "val_ndcg_clean": 0.499227208464673
+    },
+    "candidate": {
+      "finite": true,
+      "loss_end": 6.747757434844971,
+      "loss_start": 5.479782581329346,
+      "losses_finite": true,
+      "steps": 3,
+      "val_ndcg_clean": 0.5450892426189478
+    },
+    "delta_ndcg_u": 4586.203415427475,
+    "passed": true
+  },
+  "timestamp": "2026-12-05T15:18:04.027676+00:00",
+  "unit_tests": {
+    "errors": 0,
+    "failures": 0,
+    "output": "test_336h_train_raw_horizon_uncensored_keep_and_fa_denominator (ranker_core_idea_test_horizon_censor_v2_6071497154628075839.TestIdeaHorizonCensorV2.test_336h_train_raw_horizon_uncensored_keep_and_fa_denominator) ... ok\ntest_end_to_end_ranker_model_and_survival_sensitivity (ranker_core_idea_test_horizon_censor_v2_6071497154628075839.TestIdeaHorizonCensorV2.test_end_to_end_ranker_model_and_survival_sensitivity) ... ok\ntest_exact_v2_censoring_finite_nlater_fa_cap_and_zero_future_peek (ranker_core_idea_test_horizon_censor_v2_6071497154628075839.TestIdeaHorizonCensorV2.test_exact_v2_censoring_finite_nlater_fa_cap_and_zero_future_peek) ... ok\ntest_gradient_flow_and_zero_pad_leak (ranker_core_idea_test_horizon_censor_v2_6071497154628075839.TestIdeaHorizonCensorV2.test_gradient_flow_and_zero_pad_leak) ... ok\ntest_p_long_keep_exact_uncensored_preserves_nofut_and_fa (ranker_core_idea_test_horizon_censor_v2_6071497154628075839.TestIdeaHorizonCensorV2.test_p_long_keep_exact_uncensored_preserves_nofut_and_fa) ... ok\ntest_permutation_batch_invariance_and_deepcopy (ranker_core_idea_test_horizon_censor_v2_6071497154628075839.TestIdeaHorizonCensorV2.test_permutation_batch_invariance_and_deepcopy) ... ok\ntest_preflight_invariants_when_available (ranker_core_idea_test_horizon_censor_v2_6071497154628075839.TestIdeaHorizonCensorV2.test_preflight_invariants_when_available) ... ok\ntest_registered (ranker_core_idea_test_horizon_censor_v2_6071497154628075839.TestIdeaHorizonCensorV2.test_registered) ... ok\ntest_uncovered_all_nan_d0_4_feed_outputs_exact_zero (ranker_core_idea_test_horizon_censor_v2_6071497154628075839.TestIdeaHorizonCensorV2.test_uncovered_all_nan_d0_4_feed_outputs_exact_zero) ... ok\ntest_zero_init_step0_parity (ranker_core_idea_test_horizon_censor_v2_6071497154628075839.TestIdeaHorizonCensorV2.test_zero_init_step0_parity) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.210s\n\nOK\n",
+    "passed": true,
+    "skipped": 0,
+    "tests_run": 10
+  }
+}

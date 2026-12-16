@@ -1,0 +1,140 @@
+[
+  {
+    "arch": "hstu_joint",
+    "config_hash": "d154b37e6155c37c",
+    "d": 512,
+    "distill_w": 1.0,
+    "extra_input_modules": [
+      "wave4_input_fixes"
+    ],
+    "grad_ckpt": false,
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs/w4_p07_hstu512_l8_s6041.json",
+    "pos_bias": "wave4_stop_terminal",
+    "sha16": "d51d55ddd047b18b",
+    "tag": "w4_p07_hstu512_l8_s6041",
+    "teacher": "/workspace/avito/work/oof_p07_3p/teacher_p07_3p.npy"
+  },
+  {
+    "arch": "tabm_plr",
+    "config_hash": "2764af4200d40c63",
+    "d": 256,
+    "distill_w": 1.0,
+    "extra_input_modules": [
+      "wave4_input_fixes"
+    ],
+    "grad_ckpt": false,
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs/w4_p07_tabm512_k32_s7041.json",
+    "pos_bias": "wave4_stop_terminal",
+    "sha16": "6b49241cec5ec355",
+    "tag": "w4_p07_tabm512_k32_s7041",
+    "teacher": "/workspace/avito/work/oof_p07_3p/teacher_p07_3p.npy"
+  },
+  {
+    "arch": "uf2_pf",
+    "config_hash": "84b5e22cb868edab",
+    "d": 512,
+    "distill_w": 1.0,
+    "extra_input_modules": [
+      "wave4_input_fixes"
+    ],
+    "grad_ckpt": false,
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs/w4_p07_uf2pf_d512_s8041.json",
+    "pos_bias": "wave4_stop_terminal",
+    "sha16": "997fdc7c189c5ecb",
+    "tag": "w4_p07_uf2pf_d512_s8041",
+    "teacher": "/workspace/avito/work/oof_p07_3p/teacher_p07_3p.npy"
+  },
+  {
+    "arch": "slotsub",
+    "config_hash": "168327385ed10635",
+    "d": 512,
+    "distill_w": 1.0,
+    "extra_input_modules": [
+      "horizon_censor_v2",
+      "wave4_input_fixes"
+    ],
+    "grad_ckpt": false,
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs/w4_p07_slotsub_i02v2_d512_s8042.json",
+    "pos_bias": "wave4_stop_terminal",
+    "sha16": "ab588d9ab0c36316",
+    "tag": "w4_p07_slotsub_i02v2_d512_s8042",
+    "teacher": "/workspace/avito/work/oof_p07_3p/teacher_p07_3p.npy"
+  },
+  {
+    "arch": "uf2_pf",
+    "config_hash": "71d6c775b2efcd23",
+    "d": 384,
+    "distill_w": 1.0,
+    "extra_input_modules": [
+      "wave4_input_fixes",
+      "seqar_dense64_v1"
+    ],
+    "grad_ckpt": false,
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs/w4_e02a_seqar64_uf2pf_d384_s8051.json",
+    "pos_bias": "wave4_stop_terminal",
+    "sha16": "8a72e55ca99e2728",
+    "tag": "w4_e02a_seqar64_uf2pf_d384_s8051",
+    "teacher": "/workspace/avito/work/oof_p07_3p/teacher_p07_3p.npy"
+  },
+  {
+    "arch": "uf2_pf",
+    "config_hash": "caae4a4be46b77ad",
+    "d": 384,
+    "distill_w": 0.5,
+    "extra_input_modules": [
+      "wave4_input_fixes"
+    ],
+    "grad_ckpt": false,
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs/w4_i06_stage1_pf_uf2pf_d384_s8061.json",
+    "pos_bias": "wave4_stop_terminal",
+    "sha16": "539623c6758fec2d",
+    "tag": "w4_i06_stage1_pf_uf2pf_d384_s8061",
+    "teacher": "/workspace/avito/work/oof_p07_3p/teacher_p07_3p.npy"
+  },
+  {
+    "arch": "uf2_pf",
+    "config_hash": "cf0cf324e9862e74",
+    "d": 384,
+    "distill_w": 1.0,
+    "extra_input_modules": [
+      "wave4_input_fixes"
+    ],
+    "grad_ckpt": false,
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs/w4_i06_stage2_fa_uf2pf_d384_s8061.json",
+    "pos_bias": "wave4_stop_terminal",
+    "sha16": "5058c072f0063d64",
+    "tag": "w4_i06_stage2_fa_uf2pf_d384_s8061",
+    "teacher": "/workspace/avito/work/oof_p07_3p/teacher_p07_3p.npy"
+  },
+  {
+    "arch": "uf2_pf",
+    "config_hash": "6c00447b1cf02eaf",
+    "d": 512,
+    "distill_w": 1.0,
+    "extra_input_modules": [
+      "wave4_input_fixes",
+      "bt3_beh_metric"
+    ],
+    "grad_ckpt": false,
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs/w4_p07_bt3_uf2pf_d512_s8045.json",
+    "pos_bias": "wave4_stop_terminal",
+    "sha16": "47efa5bfc1ebcecc",
+    "tag": "w4_p07_bt3_uf2pf_d512_s8045",
+    "teacher": "/workspace/avito/work/oof_p07_3p/teacher_p07_3p.npy"
+  },
+  {
+    "arch": "hstu_joint",
+    "config_hash": "33c4e40ba6a884f2",
+    "d": 512,
+    "distill_w": 1.0,
+    "extra_input_modules": [
+      "bt3_beh_metric"
+    ],
+    "grad_ckpt": false,
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs/w4_p07_bt3_hstu512_l8_s6042.json",
+    "pos_bias": "wave4_stop_terminal",
+    "sha16": "0a91c14e5f1edd2a",
+    "tag": "w4_p07_bt3_hstu512_l8_s6042",
+    "teacher": "/workspace/avito/work/oof_p07_3p/teacher_p07_3p.npy"
+  }
+]

@@ -1,0 +1,192 @@
+{
+  "verification_status": "PASS",
+  "verified_at_utc": "2026-12-15T12:51:45Z",
+  "environment": {
+    "os": "Ubuntu 24.04 LTS (clean container: nvidia/cuda:12.8.1-cudnn-devel-ubuntu24.04)",
+    "python": "3.12.3",
+    "gpu": {
+      "cuda_available": true,
+      "cuda_version": "12.8",
+      "device_name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "vram_gb": 95.03
+    },
+    "pip_install_command": "pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cu128 -r requirements.txt",
+    "pip_install_elapsed_s": 134.36,
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "pyarrow": "26.0.1",
+      "numba": "0.68.1",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "sklearn": "1.9.1",
+      "pandas": "3.1.1",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "dataset_acquisition": {
+    "source": "Official Avito ML Cup 2026 public archive (competition.zip 19.25 GB + sample_submission.parquet 16.79 MB)",
+    "download_elapsed_s": 98.42,
+    "unzip_elapsed_s": 158.8
+  },
+  "harness_command": "PYTHONDONTWRITEBYTECODE=1 python -B 01_solution_code/scripts/run_cleanroom_smoke.py --raw-dir /workspace/data/raw/competition --sample-submission /workspace/data/raw/competition/sample_submission.parquet --work-dir /workspace/cleanroom_work --receipt-out /workspace/cleanroom_receipt.json --smoke-steps 10 --threads 16",
+  "total_elapsed_s": 767.28,
+  "stages": {
+    "1_env_and_static_checks": {
+      "status": "PASS",
+      "elapsed_s": 5.36,
+      "py_files_parsed": 122,
+      "wave4_final_config_hashes": {
+        "w4_w3_p08_bt3s32_bt6q12_dualhead_s8072": {
+          "config_hash": "80570972dea73318",
+          "match": true
+        },
+        "w4_p065_bt3s32_bt6q12_dualhead_s8043": {
+          "config_hash": "891b9c4081f1fe3a",
+          "match": true
+        },
+        "w4_w3_p08_bt3s32_bt6q12_uf2pf_d512_s8071": {
+          "config_hash": "eda94908233d01c9",
+          "match": true
+        },
+        "w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052": {
+          "config_hash": "5811c4131efc7327",
+          "match": true
+        }
+      }
+    },
+    "2_configure_paths": {
+      "status": "PASS",
+      "elapsed_s": 0.15,
+      "configs_checked": 53,
+      "leftovers": 0,
+      "summary": "[configure_paths] DEST=/workspace/cleanroom_work/configured_configs | scanned=53 configs | modified=44 | rewrites=3135 | elapsed=0.070s"
+    },
+    "3_flatten_raw_data": {
+      "status": "PASS",
+      "elapsed_s": 30.87,
+      "skipped": false,
+      "split_metas": {
+        "train": {
+          "feeds": 3151208,
+          "cands": 246745836,
+          "hist": 583586378
+        },
+        "val": {
+          "feeds": 14423,
+          "cands": 1389971,
+          "hist": 2499547
+        },
+        "test": {
+          "feeds": 28595,
+          "cands": 2904806,
+          "hist": 4973106
+        }
+      },
+      "cmd_timings_s": {
+        "flatten_val_test": 1.26,
+        "flatten_train": 29.61
+      }
+    },
+    "4_real_feature_builders": {
+      "status": "PASS",
+      "elapsed_s": 494.45,
+      "builders_passed": 22,
+      "cmd_timings_s": {
+        "build_train_rand_feeds": 54.1,
+        "causal_static": 6.19,
+        "causal_prep_vt": 12.5,
+        "causal_uk_val": 2.73,
+        "causal_uk_test": 3.25,
+        "causal_oc_val": 1.74,
+        "causal_oc_test": 2.14,
+        "causal_fs_val": 3.53,
+        "causal_fs_test": 4.43,
+        "build_f5r": 6.19,
+        "build_f5v2": 15.71,
+        "build_symvt": 11.25,
+        "build_symcand_rf1fix": 27.54,
+        "build_p4_core12": 66.45,
+        "build_p5own": 21.74,
+        "build_p6zero": 21.71,
+        "build_live_fresh": 41.24,
+        "build_extra_v4": 40.91,
+        "build_beh_pool_v2": 13.58,
+        "build_beh_sppmi_w8": 12.99,
+        "fit_frozen_upe_v1": 25.72,
+        "build_causal_warm_masks": 98.79
+      }
+    },
+    "5_all_5_model_paradigms_live_smoke": {
+      "status": "PASS",
+      "elapsed_s": 205.54,
+      "paradigms": {
+        "ranker_core": "PASS (uf2_pf, slotsub, diff, alt_v3)",
+        "tabm_plr": "PASS (Procrustes + PLR quantiles + train + eval)",
+        "hstu_joint": "PASS (stage1=ran + stage2 train + eval)",
+        "wave4_dualhead_bt3_bt6": "PASS (DualHeadRF1 + real BT3 192d + real BT6 Q12 + wave4_tabm)",
+        "stage15_gbdt": "PASS (64 feats, 20 rounds, max_cold_res=0.0e+00, real_upe=True)"
+      },
+      "cmd_timings_s": {
+        "avito_preflight_g1_g5": 4.43,
+        "avito_train_uf2_pf": 10.89,
+        "avito_eval_uf2_pf": 8.85,
+        "avito_train_slotsub": 10.88,
+        "avito_eval_slotsub": 8.94,
+        "avito_train_diff": 11.08,
+        "avito_eval_diff": 9.0,
+        "avito_train_alt_v3": 10.82,
+        "avito_eval_alt_v3": 9.26,
+        "fit_procrustes_beh": 0.18,
+        "tabm_fit_quantiles": 5.15,
+        "tabm_train": 13.58,
+        "tabm_eval": 9.32,
+        "hstu_stage1_pretrain": 9.78,
+        "hstu_stage2_train": 13.02,
+        "hstu_stage2_eval": 9.87,
+        "wave4_dualhead_train": 14.7,
+        "wave4_dualhead_eval": 12.58,
+        "wave4_tabm_train": 14.33,
+        "stage15_gbdt_smoke": 18.74
+      }
+    },
+    "6_reproduce_finals_bit_exact": {
+      "status": "PASS",
+      "elapsed_s": 30.91,
+      "skipped": false,
+      "max_abs_diff": 0.0,
+      "n_diff_rows": 0,
+      "within_feed_ties": 0,
+      "sha256_checks": {
+        "sub_d16_s3_surg_d12_25_dh2_71_16_pf7052.parquet": {
+          "sha256": "2dd58f1ebd91648b08318a00185da5a7866c5f16f1c81d3a57bbfc6d94cb8cc4",
+          "exact_match": true
+        },
+        "d15_s4_w20_s7012a05_h0.parquet": {
+          "sha256": "439ae136b9543a4d0e2600d845b728c3108919964137618580f602f9b6a0dd02",
+          "exact_match": true
+        }
+      }
+    }
+  },
+  "walkthrough_ipynb_linux_verification": {
+    "status": "PASS",
+    "code_cells_executed": 6,
+    "code_cells_passed": 6,
+    "elapsed_s": 54.85,
+    "highlights": {
+      "bt3_bt6_cpu_smoke_ms": 54.8,
+      "wave4_config_hash_matches": "4/4 EXACT MATCH",
+      "reproduce_finals_elapsed_s": 27.41,
+      "d16_s3_parity": "max_abs_diff=0.000e+00, sha256_exact_match=True",
+      "d15_s4_parity": "max_abs_diff=0.000e+00, sha256_exact_match=True",
+      "psi_val_g_to_test": {
+        "D16_S3": 2.8e-05,
+        "D15_S4": 2.7e-05
+      },
+      "h0_cold_lift_val_P_u": 799.1
+    }
+  },
+  "post_rename_verification_note": "Clean-room Linux GPU verification originally ran on 2026-12-15T12:51:45Z (6/6 stages PASS, 22/22 real builders PASS, 5/5 live paradigms PASS, bit-exact SHA-256 on both finals, walkthrough.ipynb 6/6 PASS). Package and stream family directories were subsequently renamed for clean delivery naming (ranker_core, seq_tab_models, coldstart_wave4, 01_a5_wave1_2_ranker_core, 03_seq_tab_hstu), with the 4 Wave-4 final_configs config_hash values recomputed and re-verified on RTX 3090 (all 5 paradigms live CUDA smoke + 4/4 Wave-4 hash match + walkthrough.ipynb 6/6 live re-execution + bit-exact reproduce_finals.py 0.000e+00 / exact SHA-256 PASS)."
+}

@@ -1,0 +1,10 @@
+{
+  "author": "horizon-pbm",
+  "base_preset": "smoke_synthetic",
+  "created_utc": "2026-12-06T01:23:00+00:00",
+  "hypothesis": "I-11v2 Candidate-Level Joint Cold-Item Dropout (cold_item_drop_v2): fixes the inputs.py:1885 BehImpute target-loss and 64% drop compounding bug in I-11 v1. Attaches coordinated post_drop_mask to batch['beh'] AFTER BehavioralEncoder saves raw_beh_list (preserving 100% of BehImpute self-supervised targets!) with p_cand=0.15 paired with beh.drop_row=0.15 (effective beh1 cold share 50.4% matching Private 48.6% with zero warm<25% starvation) while jointly masking verified past-history causal cols (NaN vs 0.0) and P-04 extra_feats item-ID cols. Exact bit-identical 0-op in eval().",
+  "kind": "input_module",
+  "name": "cold_item_drop_v2",
+  "status": "verified",
+  "target_metrics": {}
+}

@@ -1,0 +1,99 @@
+{
+  "base_preset": "smoke_synthetic",
+  "config_delta": {
+    "model": {
+      "extra_input_kwargs": {
+        "deep_hist_256_v1": {
+          "dv": 16,
+          "nh": 4,
+          "slow_tau": 96.0,
+          "tail_start": 128
+        }
+      },
+      "extra_input_modules": [
+        "deep_hist_256_v1"
+      ]
+    }
+  },
+  "config_hash_base": "353bcf7184ae8559",
+  "config_hash_cand": "77b88f650d92945b",
+  "hypothesis": "Over 51-65% of high-intent deep history events (et in {2,4,5,6,7,8,9}, 43.5% of history) live at pos 128..255 where BehavioralEncoder exp(-hp/6), exp(-hp/16) and CtxComp H32/H128 zero them out. Adding an event-type-stratified full-256 slow-decay content+behavioral pooling and dedicated non-et1 TargetAttn input module recovers lost deep-intent signal with exact step-0 parity.",
+  "kind": "input_module",
+  "name": "deep_hist_256_v1",
+  "passed": true,
+  "plugin_path": "./01_solution_code/ranker_core/ideas/deep_hist_256_v1/plugin.py",
+  "plugin_sha256": "dd5cbb6b4516cfe0a411f0af3b4df3b38b3246cc3bff2e73bd5dea1707d1c7a1",
+  "preflight": {
+    "checks": [
+      {
+        "detail": "All 7 config contracts passed",
+        "name": "G1.config_validate",
+        "passed": true
+      },
+      {
+        "detail": "No full+export_s1 leak",
+        "name": "G1.full_export_s1_leak",
+        "passed": true
+      },
+      {
+        "detail": "max_diff=1.937e-07 (tol=1e-4)",
+        "name": "G4.1.permutation_equivariance",
+        "passed": true
+      },
+      {
+        "detail": "max_diff=2.086e-07 (tol=1e-4)",
+        "name": "G4.2.batch_size_invariance",
+        "passed": true
+      },
+      {
+        "detail": "det_diff=0.000e+00, pos_diff=0.000e+00, pb_diff=0.000e+00",
+        "name": "G4.3.train_eval_isolation",
+        "passed": true
+      },
+      {
+        "detail": "dtype=torch.float32, finite=True, distinct_ties=0",
+        "name": "G4.4.fp32_and_zero_ties",
+        "passed": true
+      },
+      {
+        "detail": "nonzero_params=145, bad_grads=0, pad_grad_leak=0.000e+00, rf0_ca_leak=0.000e+00",
+        "name": "G4.5.gradient_flow_and_masking",
+        "passed": true
+      },
+      {
+        "detail": "ema_diff=0.000e+00, reload_diff=0.000e+00 (tol=1e-6)",
+        "name": "G4.6.ema_deepcopy_and_strict_reload",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "summary": "Preflight PASSED (8/8 checks)"
+  },
+  "smoke_ab": {
+    "base": {
+      "finite": true,
+      "loss_end": 6.770748138427734,
+      "loss_start": 5.4508056640625,
+      "steps": 3,
+      "val_ndcg_clean": 0.499227208464673
+    },
+    "candidate": {
+      "finite": true,
+      "loss_end": 6.741957187652588,
+      "loss_start": 5.5876264572143555,
+      "steps": 3,
+      "val_ndcg_clean": 0.5021962564486298
+    },
+    "delta_ndcg_u": 296.9047983956752,
+    "passed": true
+  },
+  "timestamp": "2026-12-05T10:06:53.260518+00:00",
+  "unit_tests": {
+    "errors": 0,
+    "failures": 0,
+    "output": "test_registration_step0_and_tail_sensitivity (ranker_core_idea_test_deep_hist_256_v1_4659619669300626994.TestDeepHist256V1.test_registration_step0_and_tail_sensitivity) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.423s\n\nOK\n",
+    "passed": true,
+    "skipped": 0,
+    "tests_run": 1
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "arch": "uf2_pf",
+    "config_hash": "fe5c9eb6f51004b9",
+    "d": 512,
+    "distill_w": 1.0,
+    "extra_input_modules": [
+      "wave4_input_fixes"
+    ],
+    "grad_ckpt": false,
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs/w4_p07_dualhead_uf2pf_d512_s8043.json",
+    "pos_bias": "wave4_stop_terminal",
+    "sha16": "75e0374b5ba10059",
+    "tag": "w4_p07_dualhead_uf2pf_d512_s8043",
+    "teacher": "/workspace/avito/work/oof_p07_3p/teacher_p07_3p.npy"
+  },
+  {
+    "arch": "uf2_pf",
+    "config_hash": "66a0c9c3cb4f8738",
+    "d": 512,
+    "distill_w": 1.0,
+    "extra_input_modules": [
+      "wave4_input_fixes"
+    ],
+    "grad_ckpt": false,
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs/w4_p07_cascade_mc_uf2pf_d512_s8044.json",
+    "pos_bias": "wave4_stop_terminal",
+    "sha16": "c05382034e1977ad",
+    "tag": "w4_p07_cascade_mc_uf2pf_d512_s8044",
+    "teacher": "/workspace/avito/work/oof_p07_3p/teacher_p07_3p.npy"
+  }
+]

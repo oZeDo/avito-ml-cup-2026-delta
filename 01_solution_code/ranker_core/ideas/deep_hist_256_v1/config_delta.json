@@ -1,0 +1,15 @@
+{
+  "model": {
+    "extra_input_modules": [
+      "deep_hist_256_v1"
+    ],
+    "extra_input_kwargs": {
+      "deep_hist_256_v1": {
+        "nh": 4,
+        "dv": 16,
+        "slow_tau": 96.0,
+        "tail_start": 128
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Avito ML Cup 2026 — Team Delta (#4 Private LB: 0.4031893604)
+# Verified Python environment: Python 3.12 (100% permissive OSS: BSD/MIT/Apache-2.0)
+#
+# GPU install (CUDA 12.8):
+#   pip install --extra-index-url https://download.pytorch.org/whl/cu128 -r requirements.txt
+# CPU-only install (sufficient for ensemble assembly & bit-exact verification via reproduce_finals.py):
+#   pip install -r requirements.txt
+
+# Core deep learning & numerical stack
+torch==2.11.0
+numpy==2.5.4
+scipy==1.18.1
+pyarrow==26.0.1
+numba==0.68.1
+
+# GBDT & ML utilities
+lightgbm==4.7.0
+catboost==1.2.10
+scikit-learn==1.9.1
+
+# Data analysis & walkthrough.ipynb visualization
+pandas==3.1.1
+matplotlib==3.11.2
+polars==2.1.0
+xgboost==3.4.1

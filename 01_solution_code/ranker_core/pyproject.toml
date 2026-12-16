@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ranker-core"
+version = "0.1.0"
+description = "Modular CTR & ranking framework for Avito tabular and sequence models"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "torch",
+    "pyarrow",
+    "polars",
+    "numba",
+    "rich",
+    "catboost",
+    "lightgbm",
+    "scikit-learn",
+]
+
+[project.scripts]
+ranker-core = "ranker_core.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ranker_core*"]

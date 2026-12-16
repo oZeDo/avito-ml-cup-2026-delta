@@ -1,0 +1,104 @@
+{
+  "tag": "smoke_local_3090",
+  "description": "Fast local RTX 3090 smoke preset on d5s1 with 236-dim causal features.",
+  "data": {
+    "feed_set": "d5s1",
+    "feeds_all": false,
+    "max_feeds": 4096,
+    "hist_max": 128,
+    "cells": 6000,
+    "max_b": 256,
+    "workers": 2,
+    "np_batch": false,
+    "lags": ["5"]
+  },
+  "causal": {
+    "enabled": true,
+    "blocks": [
+      "f5r",
+      "f5v2",
+      "symvt",
+      "symcand",
+      "v3kn",
+      "p4live",
+      "p4own",
+      "p5own",
+      "p6zero",
+      "prehist",
+      "seqar"
+    ],
+    "expected_caus_dim": 236,
+    "symcand_mode": "rf1fix",
+    "prv_drop": 0.5,
+    "prv_drop_mode": "row",
+    "bd_always": "auto15",
+    "bd_p": 0.1,
+    "crank": true,
+    "cbins": 8,
+    "cdeep": true,
+    "chead": true
+  },
+  "model": {
+    "arch": "diff",
+    "family": "smoke",
+    "d": 256,
+    "heads": 8,
+    "hist_layers": 1,
+    "cand_layers": 4,
+    "drop": 0.1,
+    "simx": true,
+    "feat2": true,
+    "ta": true,
+    "ta2": 128,
+    "ta2k": 1,
+    "grad_ckpt": true
+  },
+  "pos_bias": {
+    "kind": "hybrid_v15",
+    "mode": 3,
+    "conf_g": true,
+    "conf_detach_h": true,
+    "conf_reg": 0.03,
+    "anchor_m_cond": true
+  },
+  "loss": {
+    "primary": "idcg_ce",
+    "idcg_norm": 1.133,
+    "lam": 1.5,
+    "ndcg_loss": "l2top",
+    "ndcg_rank_mode": "s",
+    "aux": 2.0,
+    "aux_mask": true,
+    "aux_end": 2.0,
+    "rf_w": 2.5,
+    "recency_alpha": 0.08,
+    "feedw": true
+  },
+  "optim": {
+    "kind": "adamw",
+    "lr": 0.0005,
+    "wd": 0.02,
+    "warm": 20,
+    "sched": "cosine",
+    "grad_clip": 1.0
+  },
+  "train": {
+    "epochs": 1.0,
+    "stop_step": 50,
+    "seed": 0,
+    "ema": 0.999,
+    "eval_every": 25,
+    "ckpt_every": 50,
+    "resume_auto": false,
+    "fp32_head": true,
+    "vram_frac": 0.9,
+    "device": "cuda"
+  },
+  "eval": {
+    "regimes": ["L", "G"],
+    "eval_test": false,
+    "export_s1": false,
+    "cells": 10000,
+    "max_b": 256
+  }
+}

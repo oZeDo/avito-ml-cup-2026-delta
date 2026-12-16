@@ -1,0 +1,341 @@
+{
+  "ckpt_path": "",
+  "ckpt_sha16": "in_memory",
+  "config_hash": "5811c4131efc7327",
+  "regimes": [
+    "L",
+    "G",
+    "P",
+    "PrealOLD",
+    "PrealGAP"
+  ],
+  "results": {
+    "G": {
+      "ckpt_path": "",
+      "ckpt_sha16": "in_memory",
+      "config_hash": "5811c4131efc7327",
+      "dtype": "float32",
+      "metrics": {
+        "calNLL": 3.6909728124999077,
+        "invT": 1.0004395807124131,
+        "logits_q": [
+          -5.198347091674805,
+          -4.320532138824463,
+          -2.8817348957061766,
+          0.10230950266122818,
+          2.224998807907105,
+          4.049663718700643,
+          11.221893310546875
+        ],
+        "n_clean": 14306,
+        "n_feeds": 14423,
+        "n_rows": 1389971,
+        "ndcg1": 0.13337061372850553,
+        "ndcg10": 0.2905727962049615,
+        "ndcg3": 0.20016959197204678,
+        "ndcg30": 0.3569584347878513,
+        "ndcg_all": 0.4064980215038866,
+        "ndcg_mid": 0.40661221964756444,
+        "ndcg_pess": 0.40661221964756444,
+        "pties": 0,
+        "regime": "G",
+        "slices": {
+          "H==0": 0.38757250671943416,
+          "M10-49": 0.4876257066604276,
+          "M150+": 0.2890835524580936,
+          "M50-149": 0.3525793693106611,
+          "M<10": 0.6816450108393373,
+          "d0": 0.40643920414189194,
+          "d2": 0.4068345882220949
+        },
+        "spike_warn": false
+      },
+      "npy_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052/eval_best/w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052_G.npy",
+      "regime": "G",
+      "regime_root": "/workspace/avito/cache_causal/gap14/val",
+      "rows": 1389971,
+      "score_sha16": "d54e120e99e7cdb9",
+      "tag": "w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052",
+      "timestamp": "2026-12-08T11:52:54.564680+00:00"
+    },
+    "L": {
+      "ckpt_path": "",
+      "ckpt_sha16": "in_memory",
+      "config_hash": "5811c4131efc7327",
+      "dtype": "float32",
+      "metrics": {
+        "calNLL": 3.686230589282805,
+        "invT": 1.007357133423143,
+        "logits_q": [
+          -5.180540084838867,
+          -4.3058238968849185,
+          -2.882544660568237,
+          0.1069803237915039,
+          2.225966501235962,
+          4.015170144558053,
+          11.388731002807617
+        ],
+        "n_clean": 14306,
+        "n_feeds": 14423,
+        "n_rows": 1389971,
+        "ndcg1": 0.13532783447504543,
+        "ndcg10": 0.2924712522209551,
+        "ndcg3": 0.20358299180260866,
+        "ndcg30": 0.3589154570044566,
+        "ndcg_all": 0.4080780166196021,
+        "ndcg_mid": 0.40824370835000157,
+        "ndcg_pess": 0.40824370835000157,
+        "pties": 0,
+        "regime": "L",
+        "slices": {
+          "H==0": 0.3886343810803622,
+          "M10-49": 0.4891694757240869,
+          "M150+": 0.28993123660426356,
+          "M50-149": 0.35440150419202676,
+          "M<10": 0.6853797397038682,
+          "d0": 0.40791544820344433,
+          "d2": 0.40863503865829
+        },
+        "spike_warn": false
+      },
+      "npy_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052/eval_best/w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052_L.npy",
+      "regime": "L",
+      "regime_root": "/workspace/avito/cache_causal/all5/val",
+      "rows": 1389971,
+      "score_sha16": "790a44bfb287f8fc",
+      "tag": "w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052",
+      "timestamp": "2026-12-08T11:52:26.181556+00:00"
+    },
+    "P": {
+      "ckpt_path": "",
+      "ckpt_sha16": "in_memory",
+      "config_hash": "5811c4131efc7327",
+      "dtype": "float32",
+      "metrics": {
+        "calNLL": 3.6988164210808065,
+        "invT": 0.9942053472199296,
+        "logits_q": [
+          -5.218712329864502,
+          -4.148416429519654,
+          -2.7877489805221556,
+          0.09424160420894623,
+          2.2048998117446916,
+          4.003342191219359,
+          11.368844985961914
+        ],
+        "n_clean": 14306,
+        "n_feeds": 14423,
+        "n_rows": 1389971,
+        "ndcg1": 0.12966587445826927,
+        "ndcg10": 0.2870225103390157,
+        "ndcg3": 0.19597132584009533,
+        "ndcg30": 0.35381619183170376,
+        "ndcg_all": 0.4036751662548361,
+        "ndcg_mid": 0.4038305339861436,
+        "ndcg_pess": 0.4038305339861436,
+        "pties": 0,
+        "regime": "P",
+        "slices": {
+          "H==0": 0.3908397030678383,
+          "M10-49": 0.4826453190208482,
+          "M150+": 0.28670008351251364,
+          "M50-149": 0.3510963377198533,
+          "M<10": 0.681518991373946,
+          "d0": 0.4049937292854057,
+          "d2": 0.4025866452564739
+        },
+        "spike_warn": false
+      },
+      "npy_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052/eval_best/w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052_P.npy",
+      "regime": "P",
+      "regime_root": "/workspace/avito/cache_causal/inval/val",
+      "rows": 1389971,
+      "score_sha16": "9a73b5a411aab0de",
+      "tag": "w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052",
+      "timestamp": "2026-12-08T11:53:23.056881+00:00"
+    },
+    "PrealGAP": {
+      "ckpt_path": "",
+      "ckpt_sha16": "in_memory",
+      "config_hash": "5811c4131efc7327",
+      "dtype": "float32",
+      "metrics": {
+        "calNLL": 3.7028071710513735,
+        "invT": 0.9973959165267834,
+        "logits_q": [
+          -5.219424247741699,
+          -4.290312100887299,
+          -2.8187917947769163,
+          0.11072888970375061,
+          2.2074888229370115,
+          3.9758388941289216,
+          11.165369033813477
+        ],
+        "n_clean": 14306,
+        "n_feeds": 14423,
+        "n_rows": 1389971,
+        "ndcg1": 0.13015517964490422,
+        "ndcg10": 0.28568080528288875,
+        "ndcg3": 0.19671430951430688,
+        "ndcg30": 0.3530857194191477,
+        "ndcg_all": 0.4030506760366654,
+        "ndcg_mid": 0.40324822734678906,
+        "ndcg_pess": 0.40324822734678906,
+        "pties": 0,
+        "regime": "PrealGAP",
+        "slices": {
+          "H==0": 0.3901432659825218,
+          "M10-49": 0.48273412383611763,
+          "M150+": 0.2845549480947065,
+          "M50-149": 0.35041551688012795,
+          "M<10": 0.6834958654991409,
+          "d0": 0.4040418388638807,
+          "d2": 0.4024094705062307
+        },
+        "spike_warn": false
+      },
+      "npy_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052/eval_best/w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052_PrealGAP.npy",
+      "p04_alias_warning": true,
+      "p04_aliased_features": {
+        "exact_i2i": "/workspace/avito/repr_exact_i2i_v3/exact_i2i_val_P.npy",
+        "extra_v4": "/workspace/avito/work/extra_v4_unlocks_v2_clean/val_PrealOLD.npy",
+        "hybrid_i2v": "/workspace/avito/work/hybrid_i2v_128d_v1/val_PrealOLD.npy",
+        "live_fresh": "/workspace/avito/work/live_fresh_f13_v1/val_PrealOLD.npy",
+        "rf_split": "/workspace/avito/work/rf_split_full_d5/rf_split_val_PrealOLD.npy",
+        "semantic_ease": "/workspace/avito/work/semantic_ease_cf_v1/val_PrealOLD.npy",
+        "seqar_full": "/workspace/avito/work/seqar_full_v1/val_PrealOLD.npy"
+      },
+      "regime": "PrealGAP",
+      "regime_root": {
+        "base_causal_root": "/workspace/avito/cache_causal",
+        "block_dirs": {
+          "f5r": "/workspace/avito/cache_causal/inval/val",
+          "f5v2": "/workspace/avito/cache_causal/inval/val",
+          "fs_c": "/workspace/avito/cache_causal/gap14/val",
+          "oc_c": "/workspace/avito/cache_causal/gap14/val",
+          "p4live": "/workspace/avito/cache_causal/inval/val",
+          "p4own": "/workspace/avito/cache_causal/all5/val",
+          "p5own": "/workspace/avito/cache_causal/all5/val",
+          "p6zero": "/workspace/avito/cache_causal/all5/val",
+          "prehist": "/workspace/avito/cache_causal/gap14/val",
+          "seqar": "/workspace/avito/cache_causal/all5/val",
+          "symcand": "/workspace/avito/cache_causal/all5/val",
+          "symvt": "/workspace/avito/cache_causal/all5/val",
+          "tm_c": "/workspace/avito/cache_causal/gap14/val",
+          "uk_c": "/workspace/avito/cache_causal/gap14/val",
+          "v3kn": "/workspace/avito/cache_causal/inval/val"
+        },
+        "block_paths": {
+          "f5r": "/workspace/avito/cache_causal/inval/val/f5r.npy",
+          "f5v2": "/workspace/avito/cache_causal/inval/val/f5v2.npy",
+          "fs_c": "/workspace/avito/cache_causal/gap14/val/fs_c.npy",
+          "oc_c": "/workspace/avito/cache_causal/gap14/val/oc_c.npy",
+          "p4live": "/workspace/avito/cache_causal/inval/val/p4live.npy",
+          "p4own": "/workspace/avito/cache_causal/all5/val/p4own.npy",
+          "p5own": "/workspace/avito/cache_causal/all5/val/p5own.npy",
+          "p6zero": "/workspace/avito/cache_causal/all5/val/p6zero.npy",
+          "prehist": "/workspace/avito/cache_causal/gap14/val/prehist.npy",
+          "seqar": "/workspace/avito/cache_causal/all5/val/seqar.npy",
+          "symcand": "/workspace/avito/cache_causal/all5/val/symcand.npy",
+          "symvt": "/workspace/avito/cache_causal/all5/val/symvt.npy",
+          "tm_c": "/workspace/avito/cache_causal/gap14/val/tm_c.npy",
+          "uk_c": "/workspace/avito/cache_causal/gap14/val/uk_c.npy",
+          "v3kn": "/workspace/avito/cache_causal/inval/val/v3kn.npy"
+        },
+        "gap14_root": "/workspace/avito/cache_causal/gap14",
+        "groups": {
+          "base_val": [
+            "p4own",
+            "p5own",
+            "p6zero",
+            "seqar"
+          ],
+          "gap14": [
+            "uk_c",
+            "oc_c",
+            "fs_c",
+            "tm_c",
+            "prehist"
+          ],
+          "inval": [
+            "f5r",
+            "f5v2",
+            "v3kn",
+            "p4live"
+          ],
+          "val_sym": [
+            "symvt",
+            "symcand"
+          ]
+        },
+        "inval_root": "/workspace/avito/cache_causal/inval",
+        "regime": "PrealGAP",
+        "sym_leak_warning": false,
+        "sym_source": "zeroed_nan",
+        "val_sym_root": "/workspace/avito/cache_causal/all5/val",
+        "zero_blocks": [
+          "symvt",
+          "symcand"
+        ],
+        "zero_sym_blocks": true
+      },
+      "rows": 1389971,
+      "score_sha16": "6c3f6c42caffe21e",
+      "sym_leak_warning": false,
+      "sym_source": "zeroed_nan",
+      "tag": "w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052",
+      "timestamp": "2026-12-08T11:54:19.379205+00:00",
+      "zero_sym_blocks": true
+    },
+    "PrealOLD": {
+      "ckpt_path": "",
+      "ckpt_sha16": "in_memory",
+      "config_hash": "5811c4131efc7327",
+      "dtype": "float32",
+      "metrics": {
+        "calNLL": 3.6983067673016694,
+        "invT": 0.9890047266641058,
+        "logits_q": [
+          -5.177046775817871,
+          -4.285129626750946,
+          -2.8236214399337767,
+          0.0963965654373169,
+          2.2226966142654447,
+          3.9956606025700427,
+          11.386499404907227
+        ],
+        "n_clean": 14306,
+        "n_feeds": 14423,
+        "n_rows": 1389971,
+        "ndcg1": 0.12987557668111283,
+        "ndcg10": 0.2873288329823652,
+        "ndcg3": 0.1979388102341485,
+        "ndcg30": 0.35458415088701595,
+        "ndcg_all": 0.4042185106543749,
+        "ndcg_mid": 0.40437165178254203,
+        "ndcg_pess": 0.40437165178254203,
+        "pties": 0,
+        "regime": "PrealOLD",
+        "slices": {
+          "H==0": 0.3885353172062627,
+          "M10-49": 0.4842432003769168,
+          "M150+": 0.28659839820299593,
+          "M50-149": 0.3508622163718693,
+          "M<10": 0.6830181926807402,
+          "d0": 0.40454444578867105,
+          "d2": 0.4042136561426128
+        },
+        "spike_warn": false
+      },
+      "npy_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052/eval_best/w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052_PrealOLD.npy",
+      "regime": "PrealOLD",
+      "regime_root": "/workspace/avito/d8s4fix/roots/root_Preal/val",
+      "rows": 1389971,
+      "score_sha16": "09baabd2acb2bcbf",
+      "tag": "w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052",
+      "timestamp": "2026-12-08T11:53:51.096552+00:00"
+    }
+  },
+  "tag": "w4_w2_p07_bt3s32_bt6q12_tabm512_proc_s7052",
+  "timestamp": "2026-12-08T11:54:20.132900+00:00"
+}

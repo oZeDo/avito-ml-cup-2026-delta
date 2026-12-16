@@ -1,0 +1,35 @@
+{
+  "causal": {
+    "enabled": true,
+    "blocks": [
+      "f5r",
+      "f5v2",
+      "symvt",
+      "symcand",
+      "v3kn",
+      "p4live",
+      "p4own",
+      "p5own",
+      "p6zero",
+      "prehist",
+      "seqar"
+    ],
+    "expected_caus_dim": 236,
+    "prv_drop": 0.0,
+    "bd_p": 0.10
+  },
+  "model": {
+    "extra_input_modules": [
+      "cold_item_drop_v2"
+    ],
+    "extra_input_kwargs": {
+      "cold_item_drop_v2": {
+        "p_cand": 0.15,
+        "mask_beh": true,
+        "mask_causal": true,
+        "mask_extra": true,
+        "respect_beh_warm_mask": true
+      }
+    }
+  }
+}

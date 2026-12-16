@@ -1,0 +1,371 @@
+{
+  "ckpt_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072_best.pt",
+  "ckpt_sha16": "c43b755cbb5c63fc",
+  "config_hash": "80570972dea73318",
+  "regimes": [
+    "L",
+    "G",
+    "P",
+    "PrealOLD",
+    "PrealGAP",
+    "test"
+  ],
+  "results": {
+    "G": {
+      "ckpt_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072_best.pt",
+      "ckpt_sha16": "c43b755cbb5c63fc",
+      "config_hash": "80570972dea73318",
+      "dtype": "float32",
+      "metrics": {
+        "calNLL": 3.6848588749526243,
+        "invT": 0.9717112887506841,
+        "logits_q": [
+          -8.406686782836914,
+          -6.562837079524994,
+          -4.239696645736695,
+          -0.6018968820571899,
+          1.4694746613502507,
+          2.8962259421348637,
+          8.712461471557617
+        ],
+        "n_clean": 14306,
+        "n_feeds": 14423,
+        "n_rows": 1389971,
+        "ndcg1": 0.13420942261987978,
+        "ndcg10": 0.29189909458863456,
+        "ndcg3": 0.2028923962602783,
+        "ndcg30": 0.3586603373654635,
+        "ndcg_all": 0.407701111708058,
+        "ndcg_mid": 0.40774526414305656,
+        "ndcg_pess": 0.40774526414305656,
+        "pties": 0,
+        "regime": "G",
+        "slices": {
+          "H==0": 0.3799471350490121,
+          "M10-49": 0.48541299889938644,
+          "M150+": 0.2908100249361677,
+          "M50-149": 0.35725169991640415,
+          "M<10": 0.6793186798829506,
+          "d0": 0.40877168327138275,
+          "d2": 0.40665197799580677
+        },
+        "spike_warn": false
+      },
+      "npy_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072/eval_best/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072_G.npy",
+      "regime": "G",
+      "regime_root": "/workspace/avito/cache_causal/gap14/val",
+      "rows": 1389971,
+      "score_sha16": "162c1e96192283de",
+      "tag": "w4_w3_p08_bt3s32_bt6q12_dualhead_s8072",
+      "timestamp": "2026-12-08T12:28:07.058204+00:00"
+    },
+    "L": {
+      "ckpt_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072_best.pt",
+      "ckpt_sha16": "c43b755cbb5c63fc",
+      "config_hash": "80570972dea73318",
+      "dtype": "float32",
+      "metrics": {
+        "calNLL": 3.6789551629916843,
+        "invT": 0.9808108226704185,
+        "logits_q": [
+          -7.710799217224121,
+          -6.511140964984894,
+          -4.218660831451416,
+          -0.5969458818435669,
+          1.4706428885459901,
+          2.8865609726905825,
+          8.729317665100098
+        ],
+        "n_clean": 14306,
+        "n_feeds": 14423,
+        "n_rows": 1389971,
+        "ndcg1": 0.13546763595694114,
+        "ndcg10": 0.29451186672635893,
+        "ndcg3": 0.20499565455602106,
+        "ndcg30": 0.3601939811687862,
+        "ndcg_all": 0.40921346669713765,
+        "ndcg_mid": 0.4092627068136315,
+        "ndcg_pess": 0.4092627068136315,
+        "pties": 0,
+        "regime": "L",
+        "slices": {
+          "H==0": 0.3874694986027944,
+          "M10-49": 0.4877260117412929,
+          "M150+": 0.2920875117801567,
+          "M50-149": 0.35766875457399466,
+          "M<10": 0.6832371265859372,
+          "d0": 0.4094646561336307,
+          "d2": 0.4090732498410184
+        },
+        "spike_warn": false
+      },
+      "npy_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072/eval_best/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072_L.npy",
+      "regime": "L",
+      "regime_root": "/workspace/avito/cache_causal/all5/val",
+      "rows": 1389971,
+      "score_sha16": "6bfe65a413f7e5af",
+      "tag": "w4_w3_p08_bt3s32_bt6q12_dualhead_s8072",
+      "timestamp": "2026-12-08T12:27:39.214032+00:00"
+    },
+    "P": {
+      "ckpt_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072_best.pt",
+      "ckpt_sha16": "c43b755cbb5c63fc",
+      "config_hash": "80570972dea73318",
+      "dtype": "float32",
+      "metrics": {
+        "calNLL": 3.691952136471685,
+        "invT": 0.9707393123037568,
+        "logits_q": [
+          -7.413655757904053,
+          -6.1472208533287045,
+          -4.024124002456665,
+          -0.6119977831840515,
+          1.4349342703819277,
+          2.8331317081453253,
+          8.755858421325684
+        ],
+        "n_clean": 14306,
+        "n_feeds": 14423,
+        "n_rows": 1389971,
+        "ndcg1": 0.1312735915000699,
+        "ndcg10": 0.28888633527793134,
+        "ndcg3": 0.19977031795738573,
+        "ndcg30": 0.3560874002374993,
+        "ndcg_all": 0.4055351597373003,
+        "ndcg_mid": 0.4055954112150043,
+        "ndcg_pess": 0.405595384868254,
+        "pties": 1,
+        "regime": "P",
+        "slices": {
+          "H==0": 0.3970013610050409,
+          "M10-49": 0.4823159302396303,
+          "M150+": 0.2891045309594484,
+          "M50-149": 0.35388055527195617,
+          "M<10": 0.6859950518056627,
+          "d0": 0.4058397483035029,
+          "d2": 0.4053605522043944
+        },
+        "spike_warn": false
+      },
+      "npy_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072/eval_best/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072_P.npy",
+      "regime": "P",
+      "regime_root": "/workspace/avito/cache_causal/inval/val",
+      "rows": 1389971,
+      "score_sha16": "b715462f57052dab",
+      "tag": "w4_w3_p08_bt3s32_bt6q12_dualhead_s8072",
+      "timestamp": "2026-12-08T12:28:34.798899+00:00"
+    },
+    "PrealGAP": {
+      "ckpt_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072_best.pt",
+      "ckpt_sha16": "c43b755cbb5c63fc",
+      "config_hash": "80570972dea73318",
+      "dtype": "float32",
+      "metrics": {
+        "calNLL": 3.6968952633498424,
+        "invT": 0.9697629922749125,
+        "logits_q": [
+          -8.399862289428711,
+          -6.486733223438263,
+          -4.07604947090149,
+          -0.505742609500885,
+          1.5054566860198995,
+          2.9360621688366275,
+          8.65156078338623
+        ],
+        "n_clean": 14306,
+        "n_feeds": 14423,
+        "n_rows": 1389971,
+        "ndcg1": 0.13008527890395638,
+        "ndcg10": 0.28661146023555534,
+        "ndcg3": 0.19727726039600327,
+        "ndcg30": 0.3540601818520195,
+        "ndcg_all": 0.40354512896035616,
+        "ndcg_mid": 0.4036384721348602,
+        "ndcg_pess": 0.4036384721348602,
+        "pties": 0,
+        "regime": "PrealGAP",
+        "slices": {
+          "H==0": 0.3841265570404415,
+          "M10-49": 0.48077578999446846,
+          "M150+": 0.2859670063086472,
+          "M50-149": 0.35251222925189934,
+          "M<10": 0.6831928666440235,
+          "d0": 0.4043606406522452,
+          "d2": 0.4028771448192527
+        },
+        "spike_warn": false
+      },
+      "npy_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072/eval_best/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072_PrealGAP.npy",
+      "p04_alias_warning": true,
+      "p04_aliased_features": {
+        "exact_i2i": "/workspace/avito/repr_exact_i2i_v3/exact_i2i_val_P.npy",
+        "extra_v4": "/workspace/avito/work/extra_v4_unlocks_v2_clean/val_PrealOLD.npy",
+        "hybrid_i2v": "/workspace/avito/work/hybrid_i2v_128d_v1/val_PrealOLD.npy",
+        "live_fresh": "/workspace/avito/work/live_fresh_f13_v1/val_PrealOLD.npy",
+        "rf_split": "/workspace/avito/work/rf_split_full_d5/rf_split_val_PrealOLD.npy",
+        "semantic_ease": "/workspace/avito/work/semantic_ease_cf_v1/val_PrealOLD.npy",
+        "seqar_full": "/workspace/avito/work/seqar_full_v1/val_PrealOLD.npy"
+      },
+      "regime": "PrealGAP",
+      "regime_root": {
+        "base_causal_root": "/workspace/avito/cache_causal",
+        "block_dirs": {
+          "f5r": "/workspace/avito/cache_causal/inval/val",
+          "f5v2": "/workspace/avito/cache_causal/inval/val",
+          "fs_c": "/workspace/avito/cache_causal/gap14/val",
+          "oc_c": "/workspace/avito/cache_causal/gap14/val",
+          "p4live": "/workspace/avito/cache_causal/inval/val",
+          "p4own": "/workspace/avito/cache_causal/all5/val",
+          "p5own": "/workspace/avito/cache_causal/all5/val",
+          "p6zero": "/workspace/avito/cache_causal/all5/val",
+          "prehist": "/workspace/avito/cache_causal/gap14/val",
+          "seqar": "/workspace/avito/cache_causal/all5/val",
+          "symcand": "/workspace/avito/cache_causal/all5/val",
+          "symvt": "/workspace/avito/cache_causal/all5/val",
+          "tm_c": "/workspace/avito/cache_causal/gap14/val",
+          "uk_c": "/workspace/avito/cache_causal/gap14/val",
+          "v3kn": "/workspace/avito/cache_causal/inval/val"
+        },
+        "block_paths": {
+          "f5r": "/workspace/avito/cache_causal/inval/val/f5r.npy",
+          "f5v2": "/workspace/avito/cache_causal/inval/val/f5v2.npy",
+          "fs_c": "/workspace/avito/cache_causal/gap14/val/fs_c.npy",
+          "oc_c": "/workspace/avito/cache_causal/gap14/val/oc_c.npy",
+          "p4live": "/workspace/avito/cache_causal/inval/val/p4live.npy",
+          "p4own": "/workspace/avito/cache_causal/all5/val/p4own.npy",
+          "p5own": "/workspace/avito/cache_causal/all5/val/p5own.npy",
+          "p6zero": "/workspace/avito/cache_causal/all5/val/p6zero.npy",
+          "prehist": "/workspace/avito/cache_causal/gap14/val/prehist.npy",
+          "seqar": "/workspace/avito/cache_causal/all5/val/seqar.npy",
+          "symcand": "/workspace/avito/cache_causal/all5/val/symcand.npy",
+          "symvt": "/workspace/avito/cache_causal/all5/val/symvt.npy",
+          "tm_c": "/workspace/avito/cache_causal/gap14/val/tm_c.npy",
+          "uk_c": "/workspace/avito/cache_causal/gap14/val/uk_c.npy",
+          "v3kn": "/workspace/avito/cache_causal/inval/val/v3kn.npy"
+        },
+        "gap14_root": "/workspace/avito/cache_causal/gap14",
+        "groups": {
+          "base_val": [
+            "p4own",
+            "p5own",
+            "p6zero",
+            "seqar"
+          ],
+          "gap14": [
+            "uk_c",
+            "oc_c",
+            "fs_c",
+            "tm_c",
+            "prehist"
+          ],
+          "inval": [
+            "f5r",
+            "f5v2",
+            "v3kn",
+            "p4live"
+          ],
+          "val_sym": [
+            "symvt",
+            "symcand"
+          ]
+        },
+        "inval_root": "/workspace/avito/cache_causal/inval",
+        "regime": "PrealGAP",
+        "sym_leak_warning": false,
+        "sym_source": "zeroed_nan",
+        "val_sym_root": "/workspace/avito/cache_causal/all5/val",
+        "zero_blocks": [
+          "symvt",
+          "symcand"
+        ],
+        "zero_sym_blocks": true
+      },
+      "rows": 1389971,
+      "score_sha16": "10c5bdf4c7102b13",
+      "sym_leak_warning": false,
+      "sym_source": "zeroed_nan",
+      "tag": "w4_w3_p08_bt3s32_bt6q12_dualhead_s8072",
+      "timestamp": "2026-12-08T12:29:29.681559+00:00",
+      "zero_sym_blocks": true
+    },
+    "PrealOLD": {
+      "ckpt_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072_best.pt",
+      "ckpt_sha16": "c43b755cbb5c63fc",
+      "config_hash": "80570972dea73318",
+      "dtype": "float32",
+      "metrics": {
+        "calNLL": 3.6900804048162454,
+        "invT": 0.966843444053727,
+        "logits_q": [
+          -7.989668846130371,
+          -6.425482239246368,
+          -4.136350631713867,
+          -0.6017659306526184,
+          1.459892642498017,
+          2.8885990839005173,
+          8.735015869140625
+        ],
+        "n_clean": 14306,
+        "n_feeds": 14423,
+        "n_rows": 1389971,
+        "ndcg1": 0.13155319446386132,
+        "ndcg10": 0.29034957420997404,
+        "ndcg3": 0.20136301555956718,
+        "ndcg30": 0.35681498703904607,
+        "ndcg_all": 0.40635680858035744,
+        "ndcg_mid": 0.40640137064394455,
+        "ndcg_pess": 0.40640137064394455,
+        "pties": 0,
+        "regime": "PrealOLD",
+        "slices": {
+          "H==0": 0.38767391300421383,
+          "M10-49": 0.48435302608398617,
+          "M150+": 0.28948177437224637,
+          "M50-149": 0.3540171934228971,
+          "M<10": 0.6857214574783537,
+          "d0": 0.40666366818144284,
+          "d2": 0.40614653936236667
+        },
+        "spike_warn": false
+      },
+      "npy_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072/eval_best/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072_PrealOLD.npy",
+      "regime": "PrealOLD",
+      "regime_root": "/workspace/avito/d8s4fix/roots/root_Preal/val",
+      "rows": 1389971,
+      "score_sha16": "96c1460bddcfae16",
+      "tag": "w4_w3_p08_bt3s32_bt6q12_dualhead_s8072",
+      "timestamp": "2026-12-08T12:29:02.308662+00:00"
+    },
+    "test": {
+      "ckpt_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072_best.pt",
+      "ckpt_sha16": "c43b755cbb5c63fc",
+      "config_hash": "80570972dea73318",
+      "dtype": "float32",
+      "metrics": {
+        "logits_q": [
+          -7.915398597717285,
+          -6.725120944023132,
+          -4.306172299385071,
+          -0.61472287774086,
+          1.4502762675285343,
+          2.886278277993126,
+          9.090450286865234
+        ],
+        "mean": -0.7827399017344283,
+        "n_rows": 2904806,
+        "regime": "test",
+        "spike_warn": false,
+        "std": 1.24006488317293
+      },
+      "npy_path": "/workspace/avito/coldstart_wave4/cloud_runs/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072/eval_best/w4_w3_p08_bt3s32_bt6q12_dualhead_s8072_test.npy",
+      "regime": "test",
+      "regime_root": "/workspace/avito/cache_causal/all5/test",
+      "rows": 2904806,
+      "score_sha16": "fa9d4b92b55662f1",
+      "tag": "w4_w3_p08_bt3s32_bt6q12_dualhead_s8072",
+      "timestamp": "2026-12-08T12:30:23.174807+00:00"
+    }
+  },
+  "tag": "w4_w3_p08_bt3s32_bt6q12_dualhead_s8072",
+  "timestamp": "2026-12-08T12:30:23.402195+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "author": "arch-slate",
+  "base_preset": "smoke_synthetic",
+  "created_utc": "2026-12-06T14:45:00+00:00",
+  "hypothesis": "E-02a (seqar_dense64_v1): Unlocks the 53.8% user-trajectory variance orthogonal to Avito's static user_emb_128 from already-trained, 4/4 audit-verified 6L d=384 SeqPretrain-AR (seq_ar_f{0,1}_last.pt) via strictly 2-fold SplitMix64 OOF feed-level [N_feeds, 64] fp16 export (56d train-fit Procrustes-aligned Item-PCA + 8d H-free gauge-invariant scalars, maxPSI<=0.02, 403MB total) ingested through a self-contained INPUT_MODULES plugin with Hadamard candidate-key interaction, FiLM gate, zero-init residual, and post-norm has_seq/cm guard.",
+  "kind": "input_module",
+  "name": "seqar_dense64_v1",
+  "status": "draft",
+  "target_metrics": {}
+}

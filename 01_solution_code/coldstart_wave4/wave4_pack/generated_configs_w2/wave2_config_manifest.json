@@ -1,0 +1,129 @@
+[
+  {
+    "tag": "w4_w2_p07_v3trunk_bt3s32_bt6q12_hstu512_proc_s6051",
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs_w2/w4_w2_p07_v3trunk_bt3s32_bt6q12_hstu512_proc_s6051.json",
+    "arch": "hstu_joint",
+    "d": 512,
+    "grad_ckpt": false,
+    "cells": 20000,
+    "user_fold": "",
+    "prv_drop": 0.0,
+    "prv_drop_mode": "row",
+    "distill_w": 1.0,
+    "teacher_path": "/workspace/avito/coldstart_wave4/work/oof_p07_3p/teacher_p07_3p.npy",
+    "extra_input_modules": [
+      "wave4_input_fixes",
+      "bt3_beh_metric",
+      "bt6_bridge_q"
+    ],
+    "stage1_ckpt": "/workspace/avito/coldstart_wave4/cloud_runs/hstu_stage1_v3_ep10/stage1_hstu512_l8.pt",
+    "config_hash": "3f1580eebc3b7487",
+    "sha16": "7b2df2d1bc44e561"
+  },
+  {
+    "tag": "w4_w2_p07_v3trunk_bt3s32_bt6q12_hstu512_lupi_s6052",
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs_w2/w4_w2_p07_v3trunk_bt3s32_bt6q12_hstu512_lupi_s6052.json",
+    "arch": "hstu_joint",
+    "d": 512,
+    "grad_ckpt": false,
+    "cells": 20000,
+    "user_fold": "",
+    "prv_drop": 0.45,
+    "prv_drop_mode": "zc_horizon",
+    "distill_w": 1.0,
+    "teacher_path": "/workspace/avito/coldstart_wave4/work/oof_p07_3p/teacher_p07_3p.npy",
+    "extra_input_modules": [
+      "wave4_input_fixes",
+      "bt3_beh_metric",
+      "bt6_bridge_q"
+    ],
+    "stage1_ckpt": "/workspace/avito/coldstart_wave4/cloud_runs/hstu_stage1_v3_ep10/stage1_hstu512_l8.pt",
+    "config_hash": "8d2d6e6fe0bcbe54",
+    "sha16": "fec489f3d8789792"
+  },
+  {
+    "tag": "w4_w2_p07_bt3s32_bt6q12_tabm512_lupi_s7051",
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs_w2/w4_w2_p07_bt3s32_bt6q12_tabm512_lupi_s7051.json",
+    "arch": "tabm_plr",
+    "d": 256,
+    "grad_ckpt": false,
+    "cells": 16000,
+    "user_fold": "",
+    "prv_drop": 0.45,
+    "prv_drop_mode": "zc_horizon",
+    "distill_w": 1.0,
+    "teacher_path": "/workspace/avito/coldstart_wave4/work/oof_p07_3p/teacher_p07_3p.npy",
+    "extra_input_modules": [
+      "wave4_input_fixes",
+      "bt3_beh_metric",
+      "bt6_bridge_q"
+    ],
+    "stage1_ckpt": "",
+    "config_hash": "a0c7c3b7abf33b1c",
+    "sha16": "35e71fc7514b5a55"
+  },
+  {
+    "tag": "w4_w2_p07_bt3s32_bt6q12_e02a_seqar64_s8053",
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs_w2/w4_w2_p07_bt3s32_bt6q12_e02a_seqar64_s8053.json",
+    "arch": "uf2_pf",
+    "d": 384,
+    "grad_ckpt": false,
+    "cells": 20000,
+    "user_fold": "",
+    "prv_drop": 0.0,
+    "prv_drop_mode": "row",
+    "distill_w": 1.0,
+    "teacher_path": "/workspace/avito/coldstart_wave4/work/oof_p07_3p/teacher_p07_3p.npy",
+    "extra_input_modules": [
+      "wave4_input_fixes",
+      "seqar_dense64_v1",
+      "bt3_beh_metric",
+      "bt6_bridge_q"
+    ],
+    "stage1_ckpt": "",
+    "config_hash": "3de68ad7ec5dd5a2",
+    "sha16": "5072d4daf8fc6086"
+  },
+  {
+    "tag": "w4_w2_nokd_bt3s32_bt6q12_uf2pf_dualhead_oof0_s8061",
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs_w2/w4_w2_nokd_bt3s32_bt6q12_uf2pf_dualhead_oof0_s8061.json",
+    "arch": "uf2_pf",
+    "d": 512,
+    "grad_ckpt": false,
+    "cells": 20000,
+    "user_fold": "0/2",
+    "prv_drop": 0.0,
+    "prv_drop_mode": "row",
+    "distill_w": 0.0,
+    "teacher_path": "",
+    "extra_input_modules": [
+      "wave4_input_fixes",
+      "bt3_beh_metric",
+      "bt6_bridge_q"
+    ],
+    "stage1_ckpt": "",
+    "config_hash": "d0abc5aeb448ec75",
+    "sha16": "a464605b5ea209e1"
+  },
+  {
+    "tag": "w4_w2_nokd_bt3s32_bt6q12_uf2pf_dualhead_oof1_s8062",
+    "path": "./01_solution_code/coldstart_wave4/wave4_pack/generated_configs_w2/w4_w2_nokd_bt3s32_bt6q12_uf2pf_dualhead_oof1_s8062.json",
+    "arch": "uf2_pf",
+    "d": 512,
+    "grad_ckpt": false,
+    "cells": 20000,
+    "user_fold": "1/2",
+    "prv_drop": 0.0,
+    "prv_drop_mode": "row",
+    "distill_w": 0.0,
+    "teacher_path": "",
+    "extra_input_modules": [
+      "wave4_input_fixes",
+      "bt3_beh_metric",
+      "bt6_bridge_q"
+    ],
+    "stage1_ckpt": "",
+    "config_hash": "c591587725955339",
+    "sha16": "b1be13dfefcde6f2"
+  }
+]

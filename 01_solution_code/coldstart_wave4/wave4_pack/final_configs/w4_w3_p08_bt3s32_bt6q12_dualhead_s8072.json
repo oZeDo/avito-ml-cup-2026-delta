@@ -1,0 +1,426 @@
+{
+  "beh_manifolds": [
+    {
+      "allow_slow_lut": false,
+      "dim": 64,
+      "dir_path": "/dev/shm/cache_beh64_v2",
+      "drop_feed": 0.1,
+      "drop_indep": 0.05,
+      "drop_row": 0.3,
+      "fc_center": true,
+      "name": "beh1",
+      "required_gamma": 1.5,
+      "same_cat_only": false,
+      "use_fast_lut": true,
+      "use_gpu_store": false
+    },
+    {
+      "allow_slow_lut": false,
+      "dim": 128,
+      "dir_path": "/dev/shm/cache_beh_sppmi_w8_128d",
+      "drop_feed": 0.1,
+      "drop_indep": 0.05,
+      "drop_row": 0.3,
+      "fc_center": true,
+      "name": "beh2",
+      "required_gamma": null,
+      "same_cat_only": false,
+      "use_fast_lut": true,
+      "use_gpu_store": false
+    }
+  ],
+  "causal": {
+    "bd_always": "auto15",
+    "bd_blocks": [
+      "f5r",
+      "f5v2"
+    ],
+    "bd_p": 0.1,
+    "blocks": [
+      "f5r",
+      "f5v2",
+      "symvt",
+      "symcand",
+      "v3kn",
+      "p4live",
+      "p4own",
+      "p5own",
+      "p6zero",
+      "prehist"
+    ],
+    "cbins": 8,
+    "cdeep": true,
+    "chead": true,
+    "crank": true,
+    "drop_cols": [
+      "emb_missing",
+      "fd_M",
+      "lab_stale_d",
+      "oc_hlen",
+      "tm_c_last_h",
+      "tm_h_last_h",
+      "tm_hvt_n",
+      "tm_vt_n",
+      "tm_vt_n1d",
+      "tm_vt_n3d",
+      "u_H",
+      "u_norm",
+      "up_dt_any_h",
+      "up_it_dt_h"
+    ],
+    "enabled": true,
+    "expected_caus_dim": 218,
+    "grad_mask_rf0": false,
+    "prv_drop": 0.0,
+    "prv_drop_cols": [
+      "f5n_d",
+      "f5n_rel",
+      "f5n_frommin",
+      "f5n_slope",
+      "f5n2_d",
+      "f5l_d",
+      "f5max_d",
+      "f5min_d",
+      "f4n_d",
+      "f5v2_stay_floor",
+      "f5v2_comb_sgn_nofut",
+      "f5v2_comb_pd_nofut",
+      "f5v2_leave_floor",
+      "f5v2_eq_gt6",
+      "f5n_dt",
+      "f5_nlater",
+      "f5n_up_s"
+    ],
+    "prv_drop_mode": "row",
+    "symcand_mode": "rf1fix"
+  },
+  "data": {
+    "cells": 20000,
+    "feed_set": "full",
+    "feeds_all": true,
+    "hist_max": 256,
+    "lags": [
+      "5"
+    ],
+    "max_b": 512,
+    "max_feeds": 0,
+    "np_batch": false,
+    "sub_exp": 0.7,
+    "sub_min": 60,
+    "sub_mode": 2,
+    "sub_p": 0.0,
+    "user_fold": "",
+    "workers": 4
+  },
+  "description": "Wave-4 Opt-In Arm 1: Decoupled rf==1 Residual Adapter Head (s_rf1 = s_shared + zero_init_mlp(h), 0 grad from rf==0) on uf2_pf d=512 + P07 KD + wave4_stop_terminal + wave4_input_fixes + SL_Hist_v2 + m4p25.",
+  "eval": {
+    "cells": 16000,
+    "eval_test": true,
+    "export_s1": false,
+    "max_b": 256,
+    "regimes": [
+      "L",
+      "G",
+      "P",
+      "PrealOLD",
+      "PrealGAP"
+    ]
+  },
+  "extra_features": [
+    {
+      "dir_path": "/workspace/avito/work/live_fresh_f13_v1",
+      "drop_feed": 0.15,
+      "mask_cols": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "mask_cols_p": 0.25,
+      "name": "live_fresh",
+      "prefix": "live_fresh",
+      "regime_paths": {
+        "G": "/workspace/avito/work/live_fresh_f13_v1/val_G.npy",
+        "L": "/workspace/avito/work/live_fresh_f13_v1/val_G.npy",
+        "P": "/workspace/avito/work/live_fresh_f13_v1/val_P.npy",
+        "PrealGAP": "/workspace/avito/work/live_fresh_f13_v1/val_PrealOLD.npy",
+        "PrealOLD": "/workspace/avito/work/live_fresh_f13_v1/val_PrealOLD.npy",
+        "test": "/workspace/avito/work/live_fresh_f13_v1/test.npy",
+        "train": "/workspace/avito/work/live_fresh_f13_v1/train.npy"
+      }
+    },
+    {
+      "dir_path": "/workspace/avito/work/hybrid_i2v_128d_v1",
+      "drop_feed": 0.1,
+      "name": "hybrid_i2v",
+      "prefix": "hybrid_i2v",
+      "regime_paths": {
+        "G": "/workspace/avito/work/hybrid_i2v_128d_v1/val_G.npy",
+        "L": "/workspace/avito/work/hybrid_i2v_128d_v1/val_L.npy",
+        "P": "/workspace/avito/work/hybrid_i2v_128d_v1/val_P.npy",
+        "PrealGAP": "/workspace/avito/work/hybrid_i2v_128d_v1/val_PrealOLD.npy",
+        "PrealOLD": "/workspace/avito/work/hybrid_i2v_128d_v1/val_PrealOLD.npy",
+        "test": "/workspace/avito/work/hybrid_i2v_128d_v1/test.npy",
+        "train": "/workspace/avito/work/hybrid_i2v_128d_v1/train.npy"
+      }
+    },
+    {
+      "dir_path": "/workspace/avito/work/semantic_ease_cf_v1",
+      "drop_feed": 0.1,
+      "name": "semantic_ease",
+      "prefix": "semantic_ease",
+      "regime_paths": {
+        "G": "/workspace/avito/work/semantic_ease_cf_v1/val_G.npy",
+        "L": "/workspace/avito/work/semantic_ease_cf_v1/val_L.npy",
+        "P": "/workspace/avito/work/semantic_ease_cf_v1/val_P.npy",
+        "PrealGAP": "/workspace/avito/work/semantic_ease_cf_v1/val_PrealOLD.npy",
+        "PrealOLD": "/workspace/avito/work/semantic_ease_cf_v1/val_PrealOLD.npy",
+        "test": "/workspace/avito/work/semantic_ease_cf_v1/test.npy",
+        "train": "/workspace/avito/work/semantic_ease_cf_v1/train.npy"
+      }
+    },
+    {
+      "dir_path": "/workspace/avito/work/extra_v4_unlocks_v2_clean",
+      "drop_feed": 0.1,
+      "name": "extra_v4",
+      "prefix": "extra_v4",
+      "regime_paths": {
+        "G": "/workspace/avito/work/extra_v4_unlocks_v2_clean/val_G.npy",
+        "L": "/workspace/avito/work/extra_v4_unlocks_v2_clean/val_L.npy",
+        "P": "/workspace/avito/work/extra_v4_unlocks_v2_clean/val_P.npy",
+        "PrealGAP": "/workspace/avito/work/extra_v4_unlocks_v2_clean/val_PrealOLD.npy",
+        "PrealOLD": "/workspace/avito/work/extra_v4_unlocks_v2_clean/val_PrealOLD.npy",
+        "test": "/workspace/avito/work/extra_v4_unlocks_v2_clean/test.npy",
+        "train": "/workspace/avito/work/extra_v4_unlocks_v2_clean/train.npy"
+      }
+    },
+    {
+      "dir_path": "/workspace/avito/work/seqar_full_v1",
+      "drop_feed": 0.1,
+      "name": "seqar_full",
+      "prefix": "seqar_full",
+      "regime_paths": {
+        "G": "/workspace/avito/work/seqar_full_v1/val_G.npy",
+        "L": "/workspace/avito/work/seqar_full_v1/val_L.npy",
+        "P": "/workspace/avito/work/seqar_full_v1/val_P.npy",
+        "PrealGAP": "/workspace/avito/work/seqar_full_v1/val_PrealOLD.npy",
+        "PrealOLD": "/workspace/avito/work/seqar_full_v1/val_PrealOLD.npy",
+        "test": "/workspace/avito/work/seqar_full_v1/test.npy",
+        "train": "/workspace/avito/work/seqar_full_v1/train.npy"
+      }
+    },
+    {
+      "dir_path": "/workspace/avito/work/rf_split_full_d5",
+      "drop_feed": 0.05,
+      "name": "rf_split",
+      "prefix": "rf_split",
+      "regime_paths": {
+        "G": "/workspace/avito/work/rf_split_full_d5/rf_split_val_G.npy",
+        "L": "/workspace/avito/work/rf_split_full_d5/rf_split_val_L.npy",
+        "P": "/workspace/avito/work/rf_split_full_d5/rf_split_val_P.npy",
+        "PrealGAP": "/workspace/avito/work/rf_split_full_d5/rf_split_val_PrealOLD.npy",
+        "PrealOLD": "/workspace/avito/work/rf_split_full_d5/rf_split_val_PrealOLD.npy",
+        "test": "/workspace/avito/work/rf_split_full_d5/rf_split_test.npy",
+        "train": "/workspace/avito/work/rf_split_full_d5/train_lag5/rf_split.npy"
+      }
+    },
+    {
+      "dir_path": "/workspace/avito/repr_exact_i2i_v3",
+      "drop_feed": 0.05,
+      "name": "exact_i2i",
+      "prefix": "exact_i2i",
+      "regime_paths": {
+        "G": "/workspace/avito/repr_exact_i2i_v3/exact_i2i_val_G.npy",
+        "L": "/workspace/avito/repr_exact_i2i_v3/exact_i2i_val_G.npy",
+        "P": "/workspace/avito/repr_exact_i2i_v3/exact_i2i_val_P.npy",
+        "PrealGAP": "/workspace/avito/repr_exact_i2i_v3/exact_i2i_val_P.npy",
+        "PrealOLD": "/workspace/avito/repr_exact_i2i_v3/exact_i2i_val_P.npy",
+        "test": "/workspace/avito/repr_exact_i2i_v3/exact_i2i_test.npy",
+        "train": "/workspace/avito/repr_exact_i2i_v3/train_lag5/exact_i2i.npy"
+      }
+    }
+  ],
+  "gate": {
+    "gate_regime": "G",
+    "max_member_g_drop_u": 20.0,
+    "max_psi": 0.002,
+    "min_A_se": 2.0,
+    "min_plus_se": 1.0,
+    "private_regimes": [
+      "PrealOLD",
+      "PrealGAP",
+      "P"
+    ],
+    "require_both_days_pos": true
+  },
+  "ideas": [],
+  "loss": {
+    "aux": 2.0,
+    "aux_end": 0.2,
+    "aux_mask": true,
+    "distill_on_s": true,
+    "distill_t": 1.0,
+    "distill_w": 1.0,
+    "feedw": true,
+    "idcg_norm": 1.133,
+    "lam": 1.5,
+    "ndcg_gamma": 1.0,
+    "ndcg_loss": "l2top",
+    "ndcg_rank_mode": "s",
+    "primary": "idcg_ce",
+    "recency_alpha": 0.08,
+    "rf_w": 2.5,
+    "teacher_path": "/workspace/avito/coldstart_wave4/work/oof_p08/teacher_p08_4p.npy",
+    "w_below": 1.0,
+    "wl": 1.0,
+    "z_loss_w": 0.0001
+  },
+  "model": {
+    "arch": "uf2_pf",
+    "aux_layer": 0,
+    "aux_x": false,
+    "auxp": false,
+    "beh_impute": true,
+    "cand_layers": 6,
+    "cgeo": 3,
+    "ctx_comp": true,
+    "custom_backbone_kwargs": {
+      "c_hw_ln": true,
+      "dualhead_rf1": {
+        "enabled": true,
+        "rf1_delta_clip": 4.0,
+        "rf1_delta_reg": 0.001,
+        "rf1_drop": 0.05,
+        "rf1_hidden": 128
+      },
+      "pop_light_drop_p": 0.0,
+      "sl_long_th": 116,
+      "sl_trunc_n1": [
+        100,
+        109
+      ],
+      "use_pop_light": false
+    },
+    "d": 512,
+    "dcn": false,
+    "drop": 0.1,
+    "extra_input_kwargs": {
+      "bt3_beh_metric": {
+        "beh1_dim": 64,
+        "ckpt_path": "/workspace/avito/coldstart_wave4/bt3_content_beh_bridge/checkpoints/bridge_b_cloud_192d.pt",
+        "hidden_proj": 0,
+        "split_192d": true
+      },
+      "bt6_bridge_q": {
+        "ckpt_path": "/workspace/avito/coldstart_wave4/bt6_bridge_q/checkpoints/bridge_q_mse_mlp.pt",
+        "hidden_proj": 0,
+        "keep_indices": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          11
+        ]
+      },
+      "wave4_input_fixes": {
+        "drop": 0.05,
+        "hidden": 64
+      }
+    },
+    "extra_input_modules": [
+      "wave4_input_fixes",
+      "bt3_beh_metric",
+      "bt6_bridge_q"
+    ],
+    "family": "w6_fa",
+    "feat2": true,
+    "grad_ckpt": false,
+    "heads": 16,
+    "hist_layers": 2,
+    "norm": false,
+    "pairformer_2d": false,
+    "pairformer_v2": false,
+    "pf_cc_dim": 16,
+    "pf_ch_dim": 16,
+    "query_gate": true,
+    "rep": 2,
+    "rtok": 1,
+    "simx": true,
+    "ta": true,
+    "ta2": 128,
+    "ta2f": false,
+    "ta2k": 1,
+    "ta2nl": true,
+    "tabr16": true,
+    "tabr_k": 16,
+    "trace": 0
+  },
+  "optim": {
+    "allow_long_wsd": false,
+    "freeze_steps": 0,
+    "grad_clip": 1.0,
+    "kind": "muon_wsd",
+    "lr": 0.00065,
+    "lr_trunk": 0.0,
+    "muon_mom": 0.95,
+    "new_blocks": [
+      "c_centers",
+      "c_hw",
+      "c_mu",
+      "c_rbf",
+      "c_sd",
+      "cnum"
+    ],
+    "sched": "wsd",
+    "warm": 500,
+    "wd": 0.02,
+    "wsd_cd_frac": 0.38,
+    "wsd_floor": 0.01
+  },
+  "paths": {
+    "cache_dir": "/workspace/avito/cache",
+    "causal_root": "/workspace/avito/cache_causal",
+    "ideas_dir": "/workspace/avito/ranker_core/ideas",
+    "ledger_path": "/workspace/avito/coldstart_wave4/cloud_runs/ledger.jsonl",
+    "out_dir": "/workspace/avito/coldstart_wave4/cloud_runs",
+    "raw_dir": "/workspace/avito/raw",
+    "regime_roots": {
+      "G": "/workspace/avito/d8s4fix/roots/root_G/val",
+      "L": "/workspace/avito/d8s4fix/roots/root_L/val",
+      "P": "/workspace/avito/d8s4fix/roots/root_P/val",
+      "PrealOLD": "/workspace/avito/d8s4fix/roots/root_Preal/val",
+      "test": "/workspace/avito/d8s4fix/roots/root_G/test",
+      "train": "/workspace/avito/d8s4fix/roots/root_G/train_lag5"
+    },
+    "sample_sub_path": "/workspace/avito/raw/sample_submission.parquet",
+    "work_dir": "/workspace/avito/work"
+  },
+  "pos_bias": {
+    "anchor_m_cond": true,
+    "conf_detach_h": true,
+    "conf_g": true,
+    "conf_reg": 0.03,
+    "kind": "wave4_stop_terminal",
+    "mode": 3
+  },
+  "tag": "w4_w3_p08_bt3s32_bt6q12_dualhead_s8072",
+  "train": {
+    "allow_bf16_head": false,
+    "allow_cross_fold_init": false,
+    "ckpt_every": 10000,
+    "device": "cuda",
+    "ema": 0.999,
+    "epochs": 2.0,
+    "eval_every": 10000,
+    "fp32_head": true,
+    "init_ckpt": "",
+    "init_tag": "",
+    "max_collapse_u": 150.0,
+    "min_collapse_step": 4000,
+    "resume_auto": true,
+    "seed": 8072,
+    "stop_step": 0,
+    "vram_frac": 0.92
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "extra_features": [
+    {
+      "dir_path": "/workspace/avito/work/seqar_dense64_v1",
+      "drop_feed": 0.0,
+      "feed_level": true,
+      "name": "seqar_dense64",
+      "prefix": "seqar_dense64",
+      "regime_paths": {
+        "G": "/workspace/avito/work/seqar_dense64_v1/val_G.npy",
+        "L": "/workspace/avito/work/seqar_dense64_v1/val_L.npy",
+        "P": "/workspace/avito/work/seqar_dense64_v1/val_P.npy",
+        "PrealGAP": "/workspace/avito/work/seqar_dense64_v1/val_PrealGAP.npy",
+        "PrealOLD": "/workspace/avito/work/seqar_dense64_v1/val_PrealOLD.npy",
+        "test": "/workspace/avito/work/seqar_dense64_v1/test.npy",
+        "train": "/workspace/avito/work/seqar_dense64_v1/train.npy"
+      }
+    }
+  ],
+  "ideas": [
+    "seqar_dense64_v1"
+  ],
+  "model": {
+    "extra_input_modules": [
+      "seqar_dense64_v1"
+    ],
+    "extra_input_kwargs": {
+      "seqar_dense64_v1": {
+        "cat_dim": 32,
+        "drop": 0.1,
+        "drop_feed": 0.1,
+        "extra_key": "seqar_dense64",
+        "hidden": 128,
+        "n_cats": 64,
+        "scalar_dim": 8,
+        "traj_dim": 56
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "base_preset": "smoke_synthetic",
+  "config_delta": {
+    "causal": {
+      "bd_p": 0.1,
+      "blocks": [
+        "f5r",
+        "f5v2",
+        "symvt",
+        "symcand",
+        "v3kn",
+        "p4live",
+        "p4own",
+        "p5own",
+        "p6zero",
+        "prehist",
+        "seqar"
+      ],
+      "enabled": true,
+      "expected_caus_dim": 236,
+      "prv_drop": 0.0
+    },
+    "model": {
+      "extra_input_kwargs": {
+        "cold_item_drop_v2": {
+          "mask_beh": true,
+          "mask_causal": true,
+          "mask_extra": true,
+          "p_cand": 0.15,
+          "respect_beh_warm_mask": true
+        }
+      },
+      "extra_input_modules": [
+        "cold_item_drop_v2"
+      ]
+    }
+  },
+  "config_hash_base": "4dc0e7fea7edc627",
+  "config_hash_cand": "41f2a49f1ec32860",
+  "files_sha256": {
+    "config_delta.json": "51af2c8c4769990d4425234292297957084021a1cd182f634d8ee5a66ba7e334",
+    "plugin.py": "53b2cabf88552b450566d6e9c1756a374f6cb90d911edac5dfc6632487795c85"
+  },
+  "hypothesis": "I-11v2 Candidate-Level Joint Cold-Item Dropout (cold_item_drop_v2): fixes the inputs.py:1885 BehImpute target-loss and 64% drop compounding bug in I-11 v1. Attaches coordinated post_drop_mask to batch['beh'] AFTER BehavioralEncoder saves raw_beh_list (preserving 100% of BehImpute self-supervised targets!) with p_cand=0.15 paired with beh.drop_row=0.15 (effective beh1 cold share 50.4% matching Private 48.6% with zero warm<25% starvation) while jointly masking verified past-history causal cols (NaN vs 0.0) and P-04 extra_feats item-ID cols. Exact bit-identical 0-op in eval().",
+  "kind": "input_module",
+  "name": "cold_item_drop_v2",
+  "passed": true,
+  "plugin_path": "./01_solution_code/ranker_core/ideas/cold_item_drop_v2/plugin.py",
+  "plugin_sha256": "53b2cabf88552b450566d6e9c1756a374f6cb90d911edac5dfc6632487795c85",
+  "preflight": {
+    "checks": [
+      {
+        "detail": "All 8 config contracts passed",
+        "name": "G1.config_validate",
+        "passed": true
+      },
+      {
+        "detail": "No full+export_s1 leak",
+        "name": "G1.full_export_s1_leak",
+        "passed": true
+      },
+      {
+        "detail": "caus_dim=236",
+        "name": "G2.caus_dim",
+        "passed": true
+      },
+      {
+        "detail": "All 17 prv_drop_cols exist in schema",
+        "name": "G2.prv_drop_cols",
+        "passed": true
+      },
+      {
+        "detail": "All 15 bd_always_cols exist in schema",
+        "name": "G2.bd_always_cols",
+        "passed": true
+      },
+      {
+        "detail": "All 14 drop_cols cleanly excluded",
+        "name": "G2.drop_cols",
+        "passed": true
+      },
+      {
+        "detail": "max_diff=1.788e-07 (tol=1e-4)",
+        "name": "G4.1.permutation_equivariance",
+        "passed": true
+      },
+      {
+        "detail": "max_diff=1.490e-07 (tol=1e-4)",
+        "name": "G4.2.batch_size_invariance",
+        "passed": true
+      },
+      {
+        "detail": "det_diff=0.000e+00, pos_diff=0.000e+00, pb_diff=0.000e+00 (tol=1.00e-06)",
+        "name": "G4.3.train_eval_isolation",
+        "passed": true
+      },
+      {
+        "detail": "dtype=torch.float32, finite=True, distinct_ties=0",
+        "name": "G4.4.fp32_and_zero_ties",
+        "passed": true
+      },
+      {
+        "detail": "nonzero_params=147, bad_grads=0, pad_grad_leak=0.000e+00, rf0_ca_leak=0.000e+00",
+        "name": "G4.5.gradient_flow_and_masking",
+        "passed": true
+      },
+      {
+        "detail": "ema_diff=0.000e+00, reload_diff=0.000e+00 (tol=1.00e-06)",
+        "name": "G4.6.ema_deepcopy_and_strict_reload",
+        "passed": true
+      },
+      {
+        "detail": "total_finite=True, bad_grads=0, distill_pb_leak=0.000e+00, rf1_aux=0.000e+00",
+        "name": "G4.7.loss_and_pos_bias",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "summary": "Preflight PASSED (13/13 checks)"
+  },
+  "smoke_ab": {
+    "base": {
+      "finite": true,
+      "loss_end": 6.770748138427734,
+      "loss_start": 5.4508056640625,
+      "losses_finite": true,
+      "steps": 3,
+      "val_ndcg_clean": 0.499227208464673
+    },
+    "candidate": {
+      "finite": true,
+      "loss_end": 6.797414779663086,
+      "loss_start": 5.539738655090332,
+      "losses_finite": true,
+      "steps": 3,
+      "val_ndcg_clean": 0.4714437804678107
+    },
+    "delta_ndcg_u": -2778.342799686229,
+    "passed": true
+  },
+  "timestamp": "2026-12-05T22:29:48.445607+00:00",
+  "unit_tests": {
+    "errors": 0,
+    "failures": 0,
+    "output": "test_causal_and_extra_masking_and_eval_bit_exact_noop (ranker_core_idea_test_cold_item_drop_v2_7780388219439994243.TestColdItemDropV2.test_causal_and_extra_masking_and_eval_bit_exact_noop) ... ok\ntest_negative_controls_and_full_model_smoke (ranker_core_idea_test_cold_item_drop_v2_7780388219439994243.TestColdItemDropV2.test_negative_controls_and_full_model_smoke) ... ok\ntest_v2_preserves_beh_impute_targets_while_v1_destroys_them (ranker_core_idea_test_cold_item_drop_v2_7780388219439994243.TestColdItemDropV2.test_v2_preserves_beh_impute_targets_while_v1_destroys_them)\n1+1 Adversarial Regression Test: p_cand=1.0 vs BehavioralEncoder(beh_impute=True). ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.038s\n\nOK\n",
+    "passed": true,
+    "skipped": 0,
+    "tests_run": 3
+  }
+}
